@@ -13,7 +13,7 @@ public class LevelUp {
 
         for (int i = 0; i < 8; i++) {
 
-            int current = Math.min(character.currentCaps.get(i) - character.getCharacterBases(i), level);
+            int current = Math.min(character.getCurrentCaps(i) - character.getCharacterStats(i), level);
 
             System.out.println("How many stats in " + Storage.statNames.get(i) + "?");
             System.out.println("select a number from 0 to " + current);
@@ -24,8 +24,8 @@ public class LevelUp {
                 System.out.println("Invalid, try again");
                 i--;
             }else{
-                int stat = character.getCharacterBases(i) + j;
-                character.setCharacterBases(i, stat);
+                int stat = character.getCharacterStats(i) + j;
+                character.setCharacterStats(i, stat);
             }
 
         }
@@ -49,9 +49,9 @@ public class LevelUp {
         } else {
             for (int i = 0; i < 8; i++) {
 
-                int stat = character.baseStats.get(i) + character.getJob().promotionBonuses.get(i);
-                character.baseStats.set(i, stat);
-                character.currentCaps.set(i, character.getJob().promotedCaps.get(i));
+                int stat = character.getCharacterStats(i) + character.getJob().getPromoBonus(i);
+                character.setCharacterStats(i, stat);
+                character.setCurrentCaps(!character.getPromoted());
             }
 
             character.setLevel(1);

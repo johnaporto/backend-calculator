@@ -9,15 +9,16 @@ public class Character {
 
     private String name;
     private int level;
-    private boolean isPromoted;
-    private int jobID;
     private String currentClass;
     private Job job;
 
-    LinkedList<Integer> baseStats = new LinkedList<>();
-    LinkedList<Double> growthRates = new LinkedList<>();
-    LinkedList<Integer> currentCaps = new LinkedList<>();
-    LinkedList<Double> probabilitiesToCap = new LinkedList<>();
+    private int jobID;
+    private boolean isPromoted;
+
+    private LinkedList<Integer> baseStats = new LinkedList<>();
+    private LinkedList<Double> growthRates = new LinkedList<>();
+    private LinkedList<Integer> currentCaps  = new LinkedList<>();
+    private LinkedList<Double> probabilitiesToCap  = new LinkedList<>();
 
     public Character (String name, int jobID, int level, boolean isPromoted){
 
@@ -31,6 +32,14 @@ public class Character {
         return name;
     }
 
+    public int getLevel(){
+        return this.level;
+    }
+
+    public void setLevel(int level){
+        this.level = level;
+    }
+
     public void setCurrentClass(String currentClass) {
         this.currentClass = currentClass;
     }
@@ -39,46 +48,34 @@ public class Character {
         return currentClass;
     }
 
+    public Job getJob() {
+        return job;
+    }
+
     public void setJob() {
         for (int i = 0; i < Storage.jobsList.size(); i++) {
 
             if(jobID == i+1){
 
                 this.job = Storage.jobsList.get(i);
-                for (int j = 0; j < 8; j++) {
-                    if (!this.isPromoted){
-                        currentCaps.add(j, Storage.jobsList.get(i).lowerCaps.get(j));
-                        this.currentClass = Storage.jobsList.get(i).getNameBase();
-                    } else {
-                        currentCaps.add(j, Storage.jobsList.get(i).promotedCaps.get(j));
-                        this.currentClass = Storage.jobsList.get(i).getNamePromoted();
-                    }
-                }
+
             }
         }
-    }
-
-    public Job getJob() {
-        return job;
-    }
-
-    public void setLevel(int level){
-        this.level = level;
-    }
-
-    public int getLevel(){
-        return this.level;
-    }
-
-    public void setPromoted(boolean promoted) {
-        isPromoted = promoted;
     }
 
     public boolean getPromoted(){
         return isPromoted;
     }
 
-    public void setCharacterBases(int index, int baseStat){
+    public void setPromoted(boolean promoted) {
+        isPromoted = promoted;
+    }
+
+    public int getCharacterStats(int index){
+        return baseStats.get(index);
+    }
+
+    public void setCharacterStats(int index, int stat){
 
         if(baseStats.size() < 8){
             for (int i = baseStats.size(); i < 8; i++) {
@@ -87,13 +84,13 @@ public class Character {
             }
         }
 
-        baseStats.set(index, baseStat);
+        baseStats.set(index, stat);
 
     }
 
-    public int getCharacterBases(int index){
+    public double getGrowthRates(int index){
 
-        return baseStats.get(index);
+        return growthRates.get(index);
     }
 
     public void setGrowthRates(int index, double growthRate){
@@ -105,12 +102,30 @@ public class Character {
         }
 
         growthRates.set(index, growthRate);
-
     }
 
-    public double getGrowthRates(int index){
+    public int getCurrentCaps(int index) {
+        return currentCaps.get(index);
+    }
 
-        return growthRates.get(index);
+    public void setCurrentCaps(boolean isPromoted) {
+
+        if(currentCaps.size() < 8){
+            for (int i = currentCaps.size(); i < 8; i++) {
+
+                currentCaps.add(0);
+            }
+        }
+
+        if(!isPromoted){
+            for (int i = 0; i < 8; i++) {
+                currentCaps.set(i, this.job.getLowerCaps(i));
+            }
+        }else {
+            for (int i = 0; i < 8; i++) {
+                currentCaps.set(i, this.job.getPromotedCaps(i));
+            }
+        }
     }
 
     public void setCharacterProbabities(){
@@ -125,13 +140,13 @@ public class Character {
 
             if (isPromoted){
 
-                probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(20-this.level, this.job.promotedCaps.get(i)-this.baseStats.get(i), this.growthRates.get(i)));
+                probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(20-this.level, this.job.getPromotedCaps(i)-this.baseStats.get(i), this.growthRates.get(i)));
             } else if (level == 20) {
 
-                probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(19, this.job.promotedCaps.get(i)-this.baseStats.get(i), this.growthRates.get(i)));
+                probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(19, this.job.getPromotedCaps(i)-this.baseStats.get(i), this.growthRates.get(i)));
             }else {
 
-                probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(20 - this.level, this.baseStats.get(i),this.growthRates.get(i), this.job.promotionBonuses.get(i), this.job.lowerCaps.get(i), this.job.promotedCaps.get(i)));
+                probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(20 - this.level, this.baseStats.get(i),this.growthRates.get(i), this.job.getPromoBonus(i), this.job.getLowerCaps(i), this.job.getPromotedCaps(i)));
             }
         }
     }

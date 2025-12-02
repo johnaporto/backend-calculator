@@ -92,7 +92,7 @@ public class Storage {
                     for (int j = 0; j < 8; j++) {
 
                         int current = Integer.parseInt(colunas[j+1]);
-                        characterList.getLast().setCharacterBases(j, current);
+                        characterList.getLast().setCharacterStats(j, current);
                     }
                 }else{
                     for (int j = 0; j < 8; j++) {
