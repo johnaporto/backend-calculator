@@ -1,4 +1,5 @@
 package poo;
+import org.springframework.boot.SpringApplication;
 
 /*
 stat index:
@@ -13,14 +14,11 @@ stat index:
 7 = Resistance
 */
 
-
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-
 public class Main {
 
     public static void main(String[] args) {
+
+
 
         Storage.statNames.add("HP");
         Storage.statNames.add("Strength");
@@ -33,18 +31,40 @@ public class Main {
         Storage.IniciarJob();
         Storage.IniciarCharacter();
 
-        for (int i = 0; i < Storage.characterList.size(); i++) {
+
+
+        SpringApplication.run(MenuController.class, args);
+
+
+        /*for (int i = 0; i < Storage.characterList.size(); i++) {
 
 
             Storage.characterList.get(i).showStats();
         }
 
         //LevelUp.levelUp(Storage.characterList.getFirst());
-        //LevelUp.multiLevel(Storage.characterList.getFirst());
-        //Storage.characterList.getFirst().showStats();
-
-
+        LevelUp.multiLevel(Storage.characterList.getFirst());
+        Storage.characterList.getFirst().showStats();
+        LevelUp.classChange(Storage.characterList.getFirst());
+        LevelUp.multiLevel(Storage.characterList.getFirst());
+        Storage.characterList.getFirst().showStats();
+        LevelUp.classChange(Storage.characterList.getFirst());
+        LevelUp.classChange(Storage.characterList.getFirst());
+        Storage.characterList.getFirst().showStats();*/
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

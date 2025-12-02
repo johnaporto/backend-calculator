@@ -2,9 +2,7 @@ package poo;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.List;
 
 public class Storage {
     public static LinkedList<String> statNames = new LinkedList<>();
@@ -111,5 +109,17 @@ public class Storage {
         } catch (IOException e){
 
         }
+    }
+
+    public static Character FindCharByName(String name){
+
+        for (int i = 0; i < characterList.size(); i++) {
+            if (name.equalsIgnoreCase(characterList.get(i).getName())){
+
+                return characterList.get(i);
+            }
+        }
+
+        return null;
     }
 }

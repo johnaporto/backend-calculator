@@ -1,5 +1,7 @@
 package poo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.util.LinkedList;
 import java.util.List;
 
@@ -9,9 +11,12 @@ public class Character {
     private int level;
     private boolean isPromoted;
     private int jobID;
-    Job job;
+    private String currentClass;
+    private Job job;
+
     LinkedList<Integer> baseStats = new LinkedList<>();
     LinkedList<Double> growthRates = new LinkedList<>();
+    LinkedList<Integer> currentCaps = new LinkedList<>();
     LinkedList<Double> probabilitiesToCap = new LinkedList<>();
 
     public Character (String name, int jobID, int level, boolean isPromoted){
@@ -22,12 +27,33 @@ public class Character {
         this.isPromoted = isPromoted;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setCurrentClass(String currentClass) {
+        this.currentClass = currentClass;
+    }
+
+    public String getCurrentClass() {
+        return currentClass;
+    }
+
     public void setJob() {
         for (int i = 0; i < Storage.jobsList.size(); i++) {
 
             if(jobID == i+1){
 
                 this.job = Storage.jobsList.get(i);
+                for (int j = 0; j < 8; j++) {
+                    if (!this.isPromoted){
+                        currentCaps.add(j, Storage.jobsList.get(i).lowerCaps.get(j));
+                        this.currentClass = Storage.jobsList.get(i).getNameBase();
+                    } else {
+                        currentCaps.add(j, Storage.jobsList.get(i).promotedCaps.get(j));
+                        this.currentClass = Storage.jobsList.get(i).getNamePromoted();
+                    }
+                }
             }
         }
     }
@@ -44,16 +70,25 @@ public class Character {
         return this.level;
     }
 
+    public void setPromoted(boolean promoted) {
+        isPromoted = promoted;
+    }
+
+    public boolean getPromoted(){
+        return isPromoted;
+    }
+
     public void setCharacterBases(int index, int baseStat){
 
-        if (baseStats.size() <= index) {
+        if(baseStats.size() < 8){
+            for (int i = baseStats.size(); i < 8; i++) {
 
+                baseStats.add(0);
+            }
+        }
 
-            baseStats.add(baseStat);
-        }
-        else {
-            baseStats.set(index, baseStat);
-        }
+        baseStats.set(index, baseStat);
+
     }
 
     public int getCharacterBases(int index){
@@ -62,13 +97,15 @@ public class Character {
     }
 
     public void setGrowthRates(int index, double growthRate){
-        if (growthRates.size() <= index) {
+        if(growthRates.size() < 8){
+            for (int i = growthRates.size(); i < 8; i++) {
 
-            growthRates.add(growthRate);
+                growthRates.add(0.00);
+            }
         }
-        else {
-            growthRates.set(index, growthRate);
-        }
+
+        growthRates.set(index, growthRate);
+
     }
 
     public double getGrowthRates(int index){
@@ -89,7 +126,10 @@ public class Character {
             if (isPromoted){
 
                 probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(20-this.level, this.job.promotedCaps.get(i)-this.baseStats.get(i), this.growthRates.get(i)));
-            } else{
+            } else if (level == 20) {
+
+                probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(19, this.job.promotedCaps.get(i)-this.baseStats.get(i), this.growthRates.get(i)));
+            }else {
 
                 probabilitiesToCap.set(i, CalculadoraProbabilidade.calculateCapChance(20 - this.level, this.baseStats.get(i),this.growthRates.get(i), this.job.promotionBonuses.get(i), this.job.lowerCaps.get(i), this.job.promotedCaps.get(i)));
             }
@@ -108,26 +148,23 @@ public class Character {
         System.out.println("level: " + level);
         System.out.println("stats: " + baseStats);
         System.out.print("growth rates: ");
-        displayPercent(growthRates, isPromoted);
-        /*System.out.println(job.promotedCaps);
-        System.out.println(job.lowerCaps);
-        System.out.println(job.promotionBonuses);*/
+        displayPercent(growthRates);
         setCharacterProbabities();
         System.out.print("%to cap: ");
-        displayPercent(probabilitiesToCap, isPromoted);
+        displayPercent(probabilitiesToCap);
         System.out.println("----------------");
         System.out.println();
     }
 
-    public void displayPercent(LinkedList<Double> list, boolean isPromoted){
+    public void displayPercent(LinkedList<Double> list){
 
         for (int i = 0; i < 8; i++) {
             if(i==0){
 
                 System.out.print("[");
             }
-            if(!isPromoted && list.getLast()>1) {
-                System.out.printf("%.2f%%", list.get(i)*100);
+            if((list.get(i)*1000)%1 == 0) {
+                System.out.printf("%.0f%%", list.get(i)*100);
             }else{
                 System.out.printf("%.2f%%", list.get(i)*100);
             }
