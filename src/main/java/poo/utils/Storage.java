@@ -1,18 +1,20 @@
-package poo;
+package poo.utils;
+import poo.entity.Character;
+import poo.entity.Job;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.LinkedList;
 
 public class Storage {
-    public static LinkedList<String> statNames = new LinkedList<>();
     public static LinkedList<Job> jobsList = new LinkedList<>();
     public static LinkedList<Character> characterList = new LinkedList<>();
 
     public static void IniciarJob(){
         try{
 
-            FileReader reader = new FileReader("JobIndex.tsv");
+            FileReader reader = new FileReader("src/main/resources/static/JobIndex.tsv");
             BufferedReader bufferedReader = new BufferedReader(reader);
             bufferedReader.readLine();
 
@@ -56,7 +58,7 @@ public class Storage {
                 counter++;
 
             }
-        } catch (IOException e){
+        } catch (IOException ignored){
 
         }
 
@@ -65,7 +67,7 @@ public class Storage {
     public static void IniciarCharacter(){
         try{
 
-            FileReader reader = new FileReader("CharacterIndex.tsv");
+            FileReader reader = new FileReader("src/main/resources/static/CharacterIndex.tsv");
             BufferedReader bufferedReader = new BufferedReader(reader);
             bufferedReader.readLine();
 
@@ -83,8 +85,10 @@ public class Storage {
                     int jID = Integer.parseInt(colunas[2]);
                     int level = Integer.parseInt(colunas[3]);
                     boolean isPromoted = Boolean.parseBoolean(colunas[4]);
+                    String iconBig = colunas[5];
+                    String iconSmall = colunas[6];
 
-                    Character character = new Character(name, jID, level, isPromoted);
+                    Character character = new Character(name, jID, level, isPromoted, iconBig, iconSmall);
                     character.setJob();
                     characterList.add(character);
 
@@ -106,17 +110,17 @@ public class Storage {
 
                 counter++;
             }
-        } catch (IOException e){
+        } catch (IOException ignored){
 
         }
     }
 
     public static Character FindCharByName(String name){
 
-        for (int i = 0; i < characterList.size(); i++) {
-            if (name.equalsIgnoreCase(characterList.get(i).getName())){
+        for (Character character : characterList) {
+            if (name.equalsIgnoreCase(character.getName())) {
 
-                return characterList.get(i);
+                return character;
             }
         }
 

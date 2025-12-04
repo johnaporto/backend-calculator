@@ -1,0 +1,22 @@
+charIndex	Name	JobID	Level	isPromoted	Icone grande	Icone pequeno
+Atributes	Ike	1	1	FALSE	https://cdn.fireemblemwiki.org/6/64/Portrait_ike_ranger_01_fe09.png	https://cdn.fireemblemwiki.org/4/4b/Medium_portrait_ike_ranger_01_fe09.png
+Bases	19	5	1	6	7	6	5	0
+Growth Rates	75	50	20	50	55	35	40	40
+Atributes	Titania	2	1	TRUE	https://cdn.fireemblemwiki.org/9/97/Portrait_titania_fe09.png	https://cdn.fireemblemwiki.org/9/95/Medium_portrait_titania_fe09.png
+Bases	33	12	4	13	14	11	11	7
+Growth Rates	80	45	25	60	50	45	40	45
+Atributes	Soren	3	1	FALSE	https://cdn.fireemblemwiki.org/0/05/Portrait_soren_fe09.png	https://cdn.fireemblemwiki.org/6/6a/Medium_portrait_soren_fe09.png
+Bases	18	0	6	8	8	5	2	7
+Growth Rates	45	5	60	55	40	30	15	55
+Atributes	Boyd	4	2	FALSE	https://cdn.fireemblemwiki.org/4/44/Portrait_boyd_fe09.png	https://cdn.fireemblemwiki.org/0/02/Medium_portrait_boyd_fe09.png
+Bases	30	7	0	4	6	4	5	0
+Growth Rates	75	60	5	50	45	35	25	25
+Atributes	Oscar	5	3	FALSE	https://cdn.fireemblemwiki.org/0/07/Portrait_oscar_fe09.png	https://cdn.fireemblemwiki.org/e/ee/Medium_portrait_oscar_fe09.png
+Bases	26	6	1	6	7	5	8	0
+Growth Rates	55	45	20	50	45	30	35	30
+Atributes	Rhys	6	4	FALSE	https://cdn.fireemblemwiki.org/2/2f/Portrait_rhys_fe09.png	https://cdn.fireemblemwiki.org/1/17/Medium_portrait_rhys_fe09.png
+Bases	22	0	10	8	5	8	0	14
+Growth Rates	40	5	60	50	40	50	25	55
+Atributes	Mia	7	6	FALSE	https://cdn.fireemblemwiki.org/9/9f/Portrait_mia_fe09.png	https://cdn.fireemblemwiki.org/a/a3/Medium_portrait_mia_fe09.png
+Bases	21	7	0	10	13	6	7	2
+Growth Rates	50	40	30	45	60	45	20	25

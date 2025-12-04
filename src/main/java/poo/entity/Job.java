@@ -1,4 +1,4 @@
-package poo;
+package poo.entity;
 import java.util.LinkedList;
 
 public class Job {
@@ -15,6 +15,14 @@ public class Job {
 
         this.nameBase = nameBase;
         this.namePromoted = namePromoted;
+    }
+
+    public String getNameBase() {
+        return nameBase;
+    }
+
+    public String getNamePromoted() {
+        return namePromoted;
     }
 
     public int getLowerCaps(int index) {
@@ -60,13 +68,5 @@ public class Job {
         }
 
         promotionBonuses.set(index, stat);
-    }
-
-    public String getNameBase() {
-        return nameBase;
-    }
-
-    public String getNamePromoted() {
-        return namePromoted;
     }
 }

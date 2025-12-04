@@ -1,0 +1,29 @@
+	UnpromotedName	PromotedName						
+Atributes	Ranger	Lord						
+BaseCaps	40	20	15	20	20	40	20	20
+PromotedCaps	60	26	20	27	28	40	24	22
+PromotionBonus	4	3	2	2	2	0	3	2
+Atributes	Cavalier	Paladin						
+BaseCaps	40	20	15	20	20	40	20	15
+PromotedCaps	60	25	20	26	27	40	27	26
+PromotionBonus	5	2	2	2	1	0	3	2
+Atributes	Mage	Sage						
+BaseCaps	40	10	20	20	20	40	10	20
+PromotedCaps	60	15	30	28	28	40	20	28
+PromotionBonus	4	2	1	2	2	0	2	2
+Atributes	Fighter	Warrior
+BaseCaps	40	20	15	20	20	40	20	20
+PromotedCaps	60	30	20	28	27	40	25	20
+PromotionBonus	6	2	1	2	1	0	2	2
+Atributes	Cavalier	Paladin
+BaseCaps	40	20	15	20	20	40	20	20
+PromotedCaps	60	26	20	26	27	40	27	26
+PromotionBonus	3	2	2	2	2	0	2	3
+Atributes	Priest	Bishop
+BaseCaps	40	15	20	20	20	40	20	20
+PromotedCaps	60	15	29	22	25	40	20	30
+PromotionBonus	3	1	3	2	2	0	2	3
+Atributes	Myrmidon	Swordmaster
+BaseCaps	40	20	15	20	20	40	20	20
+PromotedCaps	60	22	20	29	30	40	22	25
+PromotionBonus	4	1	2	2	2	0	2	2

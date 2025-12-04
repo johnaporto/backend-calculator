@@ -1,4 +1,4 @@
-package poo;
+package poo.utils;
 
 public class CalculadoraProbabilidade {
 
@@ -56,7 +56,7 @@ public class CalculadoraProbabilidade {
         //chance de ganhar exatamente c atributos em n níveis com probabilidade p.
     }
 
-    public static long fat(long n) {
+    private static long fat(long n) {
 
         if(n == 0)
 
